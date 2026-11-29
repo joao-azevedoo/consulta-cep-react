@@ -1,9 +1,9 @@
 {
-  "name": "consulta-cep-web",
+  "name": "consulta-cep-react",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Consulta de endereços por CEP em React, com a versão original em JavaScript para comparação.",
+  "description": "Projeto final de Programação Web de João Azevedo. Consulta de endereços por CEP em React.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

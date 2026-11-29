@@ -5,5 +5,5 @@ export default defineConfig({
   root: 'versao-react',
   base: './',
   plugins: [react()],
-  build: { outDir: '../react', emptyOutDir: true },
+  build: { outDir: '../docs', emptyOutDir: true },
 });

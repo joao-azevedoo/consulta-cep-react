@@ -1,12 +1,12 @@
-# Consulta CEP
+# Consulta CEP em React
 
-Consulte um CEP brasileiro para encontrar rua, bairro, cidade e estado. A versão em React mantém as cinco consultas mais recentes no navegador e permite copiar o endereço. Para experimentar, pesquise `01001-000` (Praça da Sé, São Paulo) ou `85660-000` (CEP geral de Dois Vizinhos, PR).
+Projeto final de Programação Web de João Azevedo. O Consulta CEP encontra rua, bairro, cidade e estado, guarda os cinco CEPs mais recentes no navegador e permite copiar o endereço. Para experimentar, pesquise `01001-000` (Praça da Sé, São Paulo) ou `85660-000` (CEP geral de Dois Vizinhos, PR).
 
-**[Abrir a aplicação em React](https://joao-azevedoo.github.io/consulta-cep-web/react/)** · [Comparar com a versão em JavaScript puro](https://joao-azevedoo.github.io/consulta-cep-web/)
-
-[Assistir à demonstração](https://joao-azevedoo.github.io/consulta-cep-web/apresentacao/) · [Ler o roteiro da apresentação](https://joao-azevedoo.github.io/consulta-cep-web/apresentacao/roteiro.html)
+**[Abrir a aplicação em React](https://joao-azevedoo.github.io/consulta-cep-react/)**
 
 ## O que mudou com React
+
+A primeira versão é o ponto de partida da refatoração. [Abrir a parte 1 em JavaScript puro](https://joao-azevedoo.github.io/consulta-cep-web/) · [Ver o código original](https://github.com/joao-azevedoo/consulta-cep-web/blob/3a2383c8039e6870643fe36ed666cfd58be89768/app.js)
 
 | Na primeira versão | Na versão em React |
 | --- | --- |
@@ -26,7 +26,7 @@ A busca distingue um CEP malformado, um CEP inexistente e uma falha de conexão.
 ## Código e execução
 
 - [Aplicação e componentes React](versao-react/src/) · [Hooks de consulta e histórico](versao-react/src/hooks/)
-- [Serviço compartilhado de endereços](servicos/endereco.js) · [Implementação original](app.js) · [Testes](tests/)
+- [Serviço de consulta ao ViaCEP e ao IBGE](servicos/endereco.js) · [Testes](tests/)
 
 Com Node.js 22.12 ou superior e npm, os comandos abaixo iniciam o ambiente local.
 
@@ -45,6 +45,6 @@ npm run build
 npm run preview
 ```
 
-O Vite gera a pasta `react/` com caminhos relativos. O GitHub Pages publica essa pasta e a primeira versão a partir de `main`.
+O Vite gera arquivos estáticos na pasta `docs/`. O GitHub Pages publica essa pasta da branch `main` na página inicial do projeto.
 
 [Site pessoal de João Azevedo](https://joao-azevedoo.github.io/Meu-site/03-mobile-first/)
