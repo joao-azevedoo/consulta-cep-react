@@ -3,9 +3,21 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Consulta de endereços por CEP com HTML, CSS e JavaScript puro.",
+  "description": "Consulta de endereços por CEP em React, com a versão original em JavaScript para comparação.",
   "scripts": {
-    "test": "node --test"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/cep.test.js"
   },
-  "author": "João Azevedo"
+  "author": "João Azevedo",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@vitejs/plugin-react": "6.3.0",
+    "vite": "8.4.0"
+  }
 }
