@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Roteiro de narração · Consulta CEP</title>
+    <style>
+      :root { font-family: Inter, system-ui, sans-serif; color: #17243d; background: #fafbfe; }
+      body { margin: 0; }
+      main { max-width: 50rem; margin: clamp(2rem,6vw,4.5rem) auto; padding: 0 1.25rem; }
+      h1 { margin: 0; line-height: 1.12; font-size: clamp(2rem,5vw,3rem); letter-spacing: -.045em; }
+      .autor { color: #455b76; margin: .65rem 0 1.3rem; }
+      p { line-height: 1.55; }
+      .orientacao { max-width: 43rem; }
+      a { color: #1747bf; text-underline-offset: 3px; }
+      a:focus-visible { outline: 3px solid #4778ed; outline-offset: 4px; }
+      ol { list-style: none; padding: 0; margin: 1.75rem 0 0; }
+      li { border-top: 1px solid #d6dfec; padding: 1rem 0; display: grid; grid-template-columns: 7.3rem 1fr; gap: 1rem; break-inside: avoid; }
+      .tempo { color: #22499a; font-family: Consolas, monospace; font-weight: 700; padding-top: .15rem; white-space: nowrap; }
+      h2 { font-size: 1.06rem; margin: 0; }
+      li p { margin: .35rem 0 0; }
+      @media (max-width: 36rem) { li { grid-template-columns: 1fr; gap: .4rem; } }
+      @media print { :root { background: white; font-size: 10pt; } main { margin: 0; padding: 0; } li { padding: .55rem 0; } .acoes { display: none; } }
+    </style>
+  </head>
+  <body><main>
+    <h1>Roteiro de narração</h1>
+    <p class="autor">Consulta CEP em React · João Azevedo · 2 min 14 s</p>
+    <p class="orientacao">Importe o vídeo em um editor, grave a sua voz enquanto acompanha as telas e exporte em MP4. Use os tempos como guia e adapte as falas ao seu jeito de explicar.</p>
+    <p class="acoes"><a href="./consulta-cep.mp4">Abrir o vídeo para ensaiar</a></p>
+    <ol>
+      <li><span class="tempo">00:00–00:08</span><div><h2>O projeto no GitHub</h2><p>Eu sou o João Azevedo. Este é o Consulta CEP, o serviço de busca de endereços que eu migrei para React.</p></div></li>
+      <li><span class="tempo">00:08–00:13</span><div><h2>Duas versões publicadas</h2><p>No README estão os links para testar as duas versões e comparar o código.</p></div></li>
+      <li><span class="tempo">00:13–00:25</span><div><h2>Histórico de desenvolvimento</h2><p>O histórico mostra a ordem do trabalho. Primeiro migrei a busca. Depois organizei o histórico e a cópia. Por último, testei a interface e gerei a versão publicada com o Vite.</p></div></li>
+      <li><span class="tempo">00:25–00:42</span><div><h2>Componentes e propriedades</h2><p>Na pasta versao-react está o código-fonte. O App reúne o formulário, o resultado e o histórico. O formulário recebe o CEP e uma função para consultar. Quando o usuário envia, os dados voltam como propriedades para o componente que exibe o endereço.</p></div></li>
+      <li><span class="tempo">00:42–00:57</span><div><h2>Estado e ciclo de vida</h2><p>O useState guarda o CEP e a situação da busca. Com esses dados, o React exibe carregamento, endereço ou erro. Se eu mudar o CEP ou sair da tela, a requisição anterior é cancelada. Assim, uma resposta atrasada não substitui a nova.</p></div></li>
+      <li><span class="tempo">00:57–01:11</span><div><h2>ViaCEP e IBGE</h2><p>O serviço inicia duas buscas em paralelo. O ViaCEP traz o endereço, e o IBGE ajuda a identificar o estado. Se o IBGE estiver indisponível, a aplicação ainda mostra o endereço com a informação que veio do ViaCEP.</p></div></li>
+      <li><span class="tempo">01:11–01:21</span><div><h2>Validação no site publicado</h2><p>Agora estou na aplicação publicada. Se eu digitar só três números, o formulário avisa que o CEP precisa de oito e mantém o foco no campo.</p></div></li>
+      <li><span class="tempo">01:21–01:33</span><div><h2>Consulta de um endereço</h2><p>Vou pesquisar o CEP da Praça da Sé sem hífen. A página mostra a rua, o bairro e o município de São Paulo. O CEP aparece formatado e o resultado entra no histórico.</p></div></li>
+      <li><span class="tempo">01:33–01:41</span><div><h2>Cópia do endereço</h2><p>Este botão copia o endereço completo. Se a cópia automática estiver bloqueada, aparece um campo com o texto selecionado para copiar manualmente.</p></div></li>
+      <li><span class="tempo">01:41–01:55</span><div><h2>Um CEP geral</h2><p>Este segundo exemplo é de Dois Vizinhos, no Paraná. É um CEP geral. A cidade e o estado aparecem, e os campos de rua e bairro indicam que esses dados não foram informados.</p></div></li>
+      <li><span class="tempo">01:55–02:06</span><div><h2>Histórico depois de recarregar</h2><p>Ao recarregar, as pesquisas continuam aqui. Posso reabrir a Praça da Sé com um clique. O histórico guarda os cinco CEPs mais recentes neste navegador, sem repetir entradas.</p></div></li>
+      <li><span class="tempo">02:06–02:14</span><div><h2>Comparação com a primeira versão</h2><p>Na primeira versão, o JavaScript atualizava cada elemento da página. Na versão em React, o estado determina o que os componentes mostram.</p></div></li>
+    </ol>
+  </main></body>
+</html>

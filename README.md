@@ -4,6 +4,8 @@ Consulte um CEP brasileiro para encontrar rua, bairro, cidade e estado. A versã
 
 **[Abrir a aplicação em React](https://joao-azevedoo.github.io/consulta-cep-web/react/)** · [Comparar com a versão em JavaScript puro](https://joao-azevedoo.github.io/consulta-cep-web/)
 
+[Assistir à demonstração](https://joao-azevedoo.github.io/consulta-cep-web/apresentacao/) · [Ler o roteiro da apresentação](https://joao-azevedoo.github.io/consulta-cep-web/apresentacao/roteiro.html)
+
 ## O que mudou com React
 
 | Na primeira versão | Na versão em React |
