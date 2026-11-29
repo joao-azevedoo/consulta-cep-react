@@ -75,6 +75,20 @@ test('informa o limite de tempo da consulta', async () => {
   }), /demorou mais/);
 });
 
+test('cancelar uma consulta em andamento interrompe as duas buscas', async () => {
+  const controle = new AbortController();
+  const sinais = [];
+  const buscar = (_url, { signal }) => new Promise((_resolver, rejeitar) => {
+    sinais.push(signal);
+    signal.addEventListener('abort', () => rejeitar(signal.reason), { once: true });
+  });
+  const consulta = consultarCep('01001000', buscar, controle.signal);
+  controle.abort();
+  await assert.rejects(consulta, { name: 'AbortError' });
+  assert.equal(sinais.length, 2);
+  assert.ok(sinais.every(sinal => sinal.aborted));
+});
+
 test('permite CEP geral sem rua ou bairro e sem nome completo do estado', async () => {
   const endereco = await consultarCep('01001000', resposta({ ...dadosApi, logradouro: '', bairro: '', estado: undefined }));
   assert.equal(endereco.estado, 'SP');

@@ -1,34 +1,12 @@
-import { useState } from 'react';
-import { consultarCep, normalizarCep } from '../../cep.js';
 import FormularioCep from './componentes/FormularioCep.jsx';
 import Resultado from './componentes/Resultado.jsx';
-
-const inicial = { situacao: 'inicial', mensagem: '', endereco: null };
+import Historico from './componentes/Historico.jsx';
+import { useConsulta } from './hooks/useConsulta.js';
+import { useHistorico } from './hooks/useHistorico.js';
 
 export default function App() {
-  const [valor, setValor] = useState('');
-  const [consulta, setConsulta] = useState(inicial);
-
-  function iniciarConsulta(entrada) {
-    let cep;
-    try {
-      cep = normalizarCep(entrada);
-    } catch (erro) {
-      setConsulta({ situacao: 'invalido', mensagem: erro.message, endereco: null });
-      return false;
-    }
-    setConsulta({ situacao: 'carregando', mensagem: 'Consultando as fontes de dados…', endereco: null });
-    consultarCep(cep).then(endereco => {
-      setValor(endereco.cep);
-      setConsulta({ situacao: 'pronto', mensagem: 'Endereço encontrado.', endereco });
-    }).catch(erro => setConsulta({ situacao: 'erro', mensagem: erro.message, endereco: null }));
-    return true;
-  }
-
-  function editar(entrada) {
-    setValor(entrada);
-    if (consulta.situacao !== 'carregando') setConsulta(inicial);
-  }
+  const { itens, aviso, registrar, limpar } = useHistorico();
+  const { valor, consulta, editar, iniciarConsulta } = useConsulta(registrar);
 
   return (
     <div className="page">
@@ -50,6 +28,7 @@ export default function App() {
             aoEditar={editar} aoConsultar={iniciarConsulta} />
           <Resultado endereco={consulta.endereco} carregando={consulta.situacao === 'carregando'} />
         </div>
+        <Historico itens={itens} aviso={aviso} aoConsultar={iniciarConsulta} aoLimpar={limpar} />
       </main>
       <footer><span>Consulta CEP · <a href="https://joao-azevedoo.github.io/Meu-site/03-mobile-first/">João Azevedo</a></span></footer>
     </div>

@@ -11,6 +11,11 @@
 .cep-badge { font-size: .85rem; }
 .empty-state { min-height: 214px; gap: 18px; }
 .empty-state p { margin: 0; }
+.history-heading h2 { font-size: 1.05rem; }
+.history-heading p, .text-button, .history-empty, .copy-feedback, .storage-feedback, .history-city { font-size: .82rem; }
+.history-cep { font-size: .92rem; }
+.copy-feedback:empty { display: none; }
+.history-card { margin-bottom: 24px; }
 footer { margin-top: 28px; }
 footer a { text-decoration: underline; }
 @media (max-width: 700px) {

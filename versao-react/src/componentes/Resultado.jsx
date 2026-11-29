@@ -1,3 +1,5 @@
+import CopiarEndereco from './CopiarEndereco.jsx';
+
 function CampoEndereco({ titulo, valor, classe }) {
   return <div className={classe}><dt>{titulo}</dt><dd>{valor || 'Não informado para este CEP'}</dd></div>;
 }
@@ -10,12 +12,15 @@ export default function Resultado({ endereco, carregando }) {
         {endereco && <span className="cep-badge">{endereco.cep}</span>}
       </div>
       {endereco ? (
-        <dl className="address-grid">
-          <CampoEndereco titulo="Rua" valor={endereco.rua} classe="address-street" />
-          <CampoEndereco titulo="Bairro" valor={endereco.bairro} classe="address-neighborhood" />
-          <CampoEndereco titulo="Cidade" valor={endereco.cidade} />
-          <CampoEndereco titulo="Estado" valor={endereco.estado === endereco.uf ? endereco.uf : endereco.estado + ' (' + endereco.uf + ')'} />
-        </dl>
+        <div>
+          <dl className="address-grid">
+            <CampoEndereco titulo="Rua" valor={endereco.rua} classe="address-street" />
+            <CampoEndereco titulo="Bairro" valor={endereco.bairro} classe="address-neighborhood" />
+            <CampoEndereco titulo="Cidade" valor={endereco.cidade} />
+            <CampoEndereco titulo="Estado" valor={endereco.estado === endereco.uf ? endereco.uf : endereco.estado + ' (' + endereco.uf + ')'} />
+          </dl>
+          <CopiarEndereco key={endereco.cep} endereco={endereco} />
+        </div>
       ) : (
         <div className="empty-state">
           <div className="map-art" aria-hidden="true">
