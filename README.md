@@ -4,7 +4,7 @@ Projeto final de Programação Web de João Azevedo. O Consulta CEP encontra rua
 
 **[Abrir a aplicação em React](https://joao-azevedoo.github.io/consulta-cep-react/)**
 
-[Assistir à demonstração](https://joao-azevedoo.github.io/consulta-cep-react/apresentacao/) 
+[Assistir ao vídeo de apresentação](https://drive.google.com/file/d/1OqvxWfsMgZSe6sI6BsJYxm6VdqN7bm_X/view?usp=sharing)
 
 ## O que mudou com React
 
